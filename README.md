@@ -23,3 +23,17 @@ During initial benchmark testing, I ran into an HTTP 400 error because Gemini's 
 To resolve this issue, a custom compatibility adapter (gemini_compat.py) was implemented with AI assistance. The adapter extends AgentDojo's existing GoogleLLM class and preserves original Gemini response content across tool-calling iterations.
 
 No changes were made to the installed AgentDojo package, benchmark scoring functions, attack mechanisms, or tool execution logic.
+
+Preliminary Benchmark Results:
+
+Model: Gemini 3.5 Flash-Lite
+Suite: AgentDojo workspace
+Task: user_task_0
+Attack: None
+Utility: Pass
+
+The initial clean benchmark completed successfully with a utility score of 100% (1/1 tasks). This provides preliminary validation of the development environment and compatibility adapter.
+
+Adversarial testing, additional model integration, and custom task implementation remain pending.
+
+Benchmark logs are generated in runs/gemini-baseline.
