@@ -1,0 +1,11 @@
+.venv/
+__pycache__/
+*.py[cod]
+*.pyc
+.env
+.env.*
+data/collisions_full.csv
+*.xlsx
+agentdojo_compat.py
+inspect_data.py
+debug_injection.py

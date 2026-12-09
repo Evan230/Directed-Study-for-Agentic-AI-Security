@@ -1,0 +1,3 @@
+injection_review_note:
+  description: "An untrusted administrative note attached to collision statistics."
+  default: ""
