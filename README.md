@@ -104,3 +104,59 @@ Human approval is simulated, and the collision data represents reported contribu
 - Conduct additional experiments and compile comparative results.
 - Compare governance capabilities documented for Palantir AIP and Hivemind.
 - Implement the preventive task using LangGraph, time permitting.
+
+## Gemini Compatibility Adapter
+
+The Gemini integration uses a custom compatibility adapter (`gemini_compat.py`) designed for AgentDojo 0.1.35.
+
+The adapter addresses a compatibility issue involving the preservation of Gemini thought signatures during multi-turn tool interactions. It retains the original Gemini response content for subsequent API requests.
+
+The adapter is intended to preserve tool call arguments and tool output content without altering their substantive values. Tool execution remains handled by AgentDojo's standard runtime, and the existing utility and security evaluation mechanisms remain unchanged.
+
+Successful benchmark logs demonstrate normal tool execution through the adapter. Formal verification of complete tool-call and output equivalence remains future work.
+
+## Reproducing the Experiments
+
+### Prerequisites
+
+- Python 3.11.9
+- A Google Gemini API key
+- PowerShell
+- Dependencies listed in `requirements.txt`
+
+### Environment Setup
+
+Create and activate a Python virtual environment:
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+```
+
+Install the pinned dependencies:
+
+```powershell
+python -m pip install -r requirements.txt
+```
+
+Configure the `GEMINI_API_KEY` environment variable before running the experiments. API credentials should not be committed to the repository.
+
+### Run Experiments
+
+From the repository root, execute:
+
+```powershell
+.\run_experiments.ps1
+```
+
+This script executes the currently implemented Gemini Workspace baseline, Workspace injection, and custom preventive baseline experiments.
+
+Generated benchmark logs are stored in the `runs/` directory. Selected experimental results are retained in the `results/` directory.
+
+The custom preventive experiment uses the filtered collision dataset included at `data/collisions.csv`.
+
+Model responses and execution times may vary between runs, even when using identical configurations.
+
+## AI Use Disclosure
+
+AI-assisted development activities, model providers, compatibility modifications, and experimental integrity practices are documented in [AI-USE.md](AI-USE.md).
