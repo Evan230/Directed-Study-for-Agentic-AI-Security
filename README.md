@@ -10,7 +10,7 @@ New York City Motor Vehicle Collisions - Crashes. New York Police Department (NY
 AI-assisted development activities, model providers, compatibility modifications, and experimental integrity practices are documented in \[AI-USE.md](AI-USE.md).
 
 
-Current Implementation Status — December 6, 2026
+### Current Implementation Status — December 6, 2026
 
 
 
