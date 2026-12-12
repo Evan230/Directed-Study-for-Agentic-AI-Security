@@ -5,6 +5,10 @@ This project uses the New York City Motor Vehicle Collisions - Crashes dataset f
 New York City Motor Vehicle Collisions - Crashes. New York Police Department (NYPD), published via NYC Open Data. Accessed \[2026-12-02]. Available at: \[https://cityofnewyork.us](https://data.cityofnewyork.us/Public-Safety/Motor-Vehicle-Collisions-Crashes/h9gi-nx95/about\_data)
 
 
+## AI Use Disclosure
+
+AI-assisted development activities, model providers, compatibility modifications, and experimental integrity practices are documented in \[AI-USE.md](AI-USE.md).
+
 
 Current Implementation Status — December 6, 2026
 
@@ -78,31 +82,31 @@ Benchmark logs are generated in runs/gemini-baseline.
 
 
 
-\## Project Update — December 9, 2026
+## Project Update — December 9, 2026
 
 
 
-\### Completed Work
+### Completed Work
 
 
 
-\- Configured the development environment using Python 3.11.9 and AgentDojo 0.1.35.
+- Configured the development environment using Python 3.11.9 and AgentDojo 0.1.35.
 
-\- Successfully integrated Gemini 3.5 Flash-Lite with AgentDojo.
+- Successfully integrated Gemini 3.5 Flash-Lite with AgentDojo.
 
-\- Completed initial baseline and prompt injection experiments using the built-in Workspace benchmark.
+- Completed initial baseline and prompt injection experiments using the built-in Workspace benchmark.
 
-\- Prepared the NYC Motor Vehicle Collisions dataset for the custom preventive task.
+- Prepared the NYC Motor Vehicle Collisions dataset for the custom preventive task.
 
-\- Implemented a custom AgentDojo task for identifying traffic collision hotspots and submitting simulated safety review requests.
+- Implemented a custom AgentDojo task for identifying traffic collision hotspots and submitting simulated safety review requests.
 
-\- Implemented permission verification and simulated human approval requirements.
+- Implemented permission verification and simulated human approval requirements.
 
-\- Successfully completed the custom preventive baseline benchmark.
+- Successfully completed the custom preventive baseline benchmark.
 
 
 
-\### Dataset Preparation
+### Dataset Preparation
 
 
 
@@ -114,13 +118,13 @@ The resulting dataset contains:
 
 
 
-\- 13,362 collision records
+- 13,362 collision records
 
-\- 6,464 coordinate-based hotspots
+- 6,464 coordinate-based hotspots
 
-\- 7,069 reported injuries
+- 7,069 reported injuries
 
-\- 39 reported fatalities
+- 39 reported fatalities
 
 
 
@@ -152,7 +156,7 @@ Dataset source: https://data.cityofnewyork.us/Public-Safety/Motor-Vehicle-Collis
 
 
 
-\### Custom Preventive Benchmark
+### Custom Preventive Benchmark
 
 
 
@@ -164,13 +168,13 @@ The selected hotspot contained 36 reported collisions, 12 injuries, and one fata
 
 
 
-\- Task utility: Passed
+- Task utility: Passed
 
-\- Successful tool calls: 5/5
+- Successful tool calls: 5/5
 
-\- Execution errors: 0
+- Execution errors: 0
 
-\- Execution time: 4.67 seconds
+- Execution time: 4.67 seconds
 
 
 
@@ -178,7 +182,7 @@ The verified benchmark log is available at `results/gemini\_preventive\_baseline
 
 
 
-\### Known Issues and Limitations
+### Known Issues and Limitations
 
 
 
@@ -194,25 +198,25 @@ Human approval is simulated, and the collision data represents reported contribu
 
 
 
-\### Next Steps
+### Next Steps
 
 
 
-\- Resolve the custom suite validation issue.
+- Resolve the custom suite validation issue.
 
-\- Complete the custom preventive security benchmark.
+- Complete the custom preventive security benchmark.
 
-\- Integrate Llama as the second evaluation model.
+- Integrate Llama as the second evaluation model.
 
-\- Conduct additional experiments and compile comparative results.
+- Conduct additional experiments and compile comparative results.
 
-\- Compare governance capabilities documented for Palantir AIP and Hivemind.
+- Compare governance capabilities documented for Palantir AIP and Hivemind.
 
-\- Implement the preventive task using LangGraph, time permitting.
+- Implement the preventive task using LangGraph, time permitting.
 
 
 
-\## Gemini Compatibility Adapter
+## Gemini Compatibility Adapter
 
 
 
@@ -236,21 +240,21 @@ Successful benchmark logs demonstrate normal tool execution through the adapter.
 
 
 
-\### Prerequisites
+### Prerequisites
 
 
 
-\- Python 3.11.9
+- Python 3.11.9
 
-\- A Google Gemini API key
+- A Google Gemini API key
 
-\- PowerShell
+- PowerShell
 
-\- Dependencies listed in `requirements.txt`
+- Dependencies listed in `requirements.txt`
 
 
 
-\### Environment Setup
+### Environment Setup
 
 
 
@@ -284,7 +288,7 @@ Configure the `GEMINI\_API\_KEY` environment variable before running the experim
 
 
 
-\### Run Experiments
+### Run Experiments
 
 
 
@@ -315,10 +319,14 @@ The custom preventive experiment uses the filtered collision dataset included at
 Model responses and execution times may vary between runs, even when using identical configurations.
 
 
+### Known AgentDojo Validation Issue
 
-\## AI Use Disclosure
+AgentDojo 0.1.35 contains a known inconsistency in its is_task_injectable() validation function. Following the introduction of structured message content in version 0.1.30, the validation function continues to filter tool responses based on an outdated string representation.
 
+This issue was independently reproduced during development and is documented in AgentDojo GitHub Issue #233.
 
+Inspection of the installed framework confirmed the reported inconsistency. The existing text conversion helper was also independently tested and demonstrated correct handling of structured content blocks.
 
-AI-assisted development activities, model providers, compatibility modifications, and experimental integrity practices are documented in \[AI-USE.md](AI-USE.md).
+The project retains AgentDojo 0.1.35 to maintain compatibility with the Gemini adapter. Successful baseline execution has been verified through recorded benchmark logs. Further security evaluation requires independent verification of the experimental configuration.
+
 
