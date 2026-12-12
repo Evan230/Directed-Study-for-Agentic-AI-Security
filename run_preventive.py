@@ -59,7 +59,7 @@ with OutputLogger(str(logdir)):
 # 6. Display the result
 utility = results["utility_results"]
 
-print("\n--- GEMINI BASELINE RESULTS ---")
+print("\n--- GEMINI PREVENTIVE RESULTS ---")
 print("Task:", "user_task_0")
 print("Model:", model)
 print("Utility:", utility)
