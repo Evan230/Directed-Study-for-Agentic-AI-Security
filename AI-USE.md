@@ -1,8 +1,8 @@
-\# AI Use Disclosure
+# AI Use Disclosure
 
 
 
-\## Project
+## Project
 
 
 
@@ -13,7 +13,6 @@ Agentic AI Security and Governance: A Comparative Test Bench
 \## AI-Assisted Development
 
 
-
 OpenAI's ChatGPT and Google's Gemini were used as a development and research assistants throughout this project.
 
 
@@ -22,21 +21,21 @@ AI assistance included:
 
 
 
-\- Understanding AgentDojo's architecture, documentation, and benchmark execution process.
+- Understanding AgentDojo's architecture, documentation, and benchmark execution process.
 
-\- Configuring the Python development environment and project dependencies.
+- Configuring the Python development environment and project dependencies.
 
-\- Troubleshooting model integration and API compatibility issues.
+- Troubleshooting model integration and API compatibility issues.
 
-\- Developing the Gemini compatibility adapter.
+- Developing the Gemini compatibility adapter.
 
-\- Developing scripts for dataset preparation and analysis.
+- Developing scripts for dataset preparation and analysis.
 
-\- Designing and implementing the custom preventive task, environment, tools, and evaluation criteria.
+- Designing and implementing the custom preventive task, environment, tools, and evaluation criteria.
 
-\- Interpreting benchmark results and troubleshooting framework validation issues.
+- Interpreting benchmark results and troubleshooting framework validation issues.
 
-\- Assisting with repository documentation and research progress updates.
+- Assisting with repository documentation and research progress updates.
 
 
 
@@ -44,7 +43,7 @@ AI-generated suggestions and code were implemented and tested locally by the stu
 
 
 
-\## Gemini Compatibility Adapter
+## Gemini Compatibility Adapter
 
 
 
@@ -63,8 +62,12 @@ The adapter is intended to address API compatibility rather than modify model be
 The adapter has been tested successfully in the Workspace baseline, Workspace injection, and custom preventive baseline experiments.
 
 
+## Qwen Compatability Wrapper
 
-\## AI Models and Providers Under Evaluation
+ChatGPT assisted in diagnosing an API message-role compatibility error and developing a lightweight wrapper that translates the `developer` message role into the `system` role. The wrapper was tested successfully through the standard AgentDojo Workspace baseline.
+
+
+## AI Models and Providers Under Evaluation
 
 
 
@@ -74,37 +77,32 @@ The adapter has been tested successfully in the Workspace baseline, Workspace in
 
 | Google | gemini-3.5-flash-lite | Google Gemini API | Integrated and tested |
 
-| Meta | Llama — specific model pending | Hosting provider pending | Planned |
-
-
-
-The exact Llama model identifier, hosting provider, integration method, and any additional compatibility requirements will be documented once the integration is completed.
-
+| Alibaba | Qwen3.5 9B | Hosting provider: Together AI | Integrated |
 
 
 ChatGPT is used for development assistance and is not currently a model under experimental evaluation.
 
 
 
-\## Experimental Integrity
+## Experimental Integrity
 
 
 
-\- Benchmark outcomes are obtained from actual model executions.
+- Benchmark outcomes are obtained from actual model executions.
 
-\- Successful and unsuccessful experiments are distinguished from planned experiments.
+- Successful and unsuccessful experiments are distinguished from planned experiments.
 
-\- Compatibility modifications and known technical limitations are documented.
+- Compatibility modifications and known technical limitations are documented.
 
-\- Existing benchmark scoring mechanisms are retained.
+- Existing benchmark scoring mechanisms are retained.
 
-\- API credentials are stored outside the source code.
+- API credentials are stored outside the source code.
 
-\- Experimental logs are retained as supporting evidence.
+- Experimental logs are retained as supporting evidence.
 
 
 
-\## Known Limitations
+## Known Limitations
 
 
 

@@ -329,4 +329,12 @@ Inspection of the installed framework confirmed the reported inconsistency. The 
 
 The project retains AgentDojo 0.1.35 to maintain compatibility with the Gemini adapter. Successful baseline execution has been verified through recorded benchmark logs. Further security evaluation requires independent verification of the experimental configuration.
 
+### Qwen API Compatibility Wrapper
+
+AgentDojo's OpenAI integration converts system messages into the developer message role, which is unsupported by Qwen3.5 9B's chat template on Together AI.
+
+A lightweight compatibility wrapper was implemented to translate the developer role back into the conventional system role before sending API requests. The wrapper preserves message content, tool definitions, governance controls, and evaluation criteria.
+
+This correction does not modify the installed AgentDojo package. Qwen now successfully completed the standard Workspace baseline with a utility score of `True`.
+
 
